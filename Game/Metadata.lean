@@ -17,7 +17,7 @@ which imports all its levels.
 -- Workaround: lean4game doesn't show errors inside the proof term of  `have _ := _`,
 -- so we disable it
 
-syntax (name := gameHave) "have" letConfig letDecl : tactic
+syntax (name := gameHave) (priority := high) "have" letConfig letDecl : tactic
 
 macro_rules (kind := gameHave)
   | `(tactic| have $_:letId $_* : $_ :=%$tk $_) => do
