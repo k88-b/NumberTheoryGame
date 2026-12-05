@@ -18,15 +18,13 @@ Notice that:
 - We can combine these two facts using `mod_add` (from Level 1)!
 
 You can combine `have` and `exact` to build proofs step by step:
-1. First, state the intermediate fact you need: `have h_refl : c ≡ c (mod m)`.
-2. Prove this new subgoal right away using `exact mod_refl c m`.
-3. Finally, close the main goal by feeding both congruences into `mod_add` with `exact`!
+1. First, create the intermediate fact you need and prove it right away: `have h_refl : c ≡ c (mod m) := mod_refl c m`.
+2. Finally, close the main goal by feeding both congruences into `mod_add` with `exact`!
 "
 
 /-- Adding a constant to both sides of a congruence. -/
 Statement mod_add_const (a b c m : ℤ) (h : a ≡ b (mod m)) : (a + c) ≡ (b + c) (mod m) := by
-  have h_refl : c ≡ c (mod m)
-  · exact mod_refl c m
+  have h_refl : c ≡ c (mod m) := mod_refl c m
 
   exact mod_add a b c c m h h_refl
 

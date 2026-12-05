@@ -14,19 +14,18 @@ If you know that $x \\equiv 23 \\pmod{100}$, what is the remainder of $x$ when d
 Since 4 divides 100, we can safely shrink the modulus using `mod_shrink`. This will give us $x \\equiv 23 \\pmod 4$.
 But 23 is not a standard remainder! We need to step from 23 down to 3 modulo 4, using `mod_trans`.
 
-This level tests your ability to chain `have` statements and piece together different theorems.
+This level tests your ability to chain `have` statements (remember that `have h : ... := ...` can apply a theorem in one line) and piece together different theorems.
 "
 
 Statement (x : ℤ) (h : x ≡ 23 (mod 100)) : x ≡ 3 (mod 4) := by
-  have h_div : (4 : ℤ) ∣ 100
-  · use 25
+  have h_div : (4 : ℤ) ∣ 100 := by
+    use 25
     ring
 
-  have h_shrink : x ≡ 23 (mod 4)
-  · exact mod_shrink x 23 100 4 h h_div
+  have h_shrink : x ≡ 23 (mod 4) := mod_shrink x 23 100 4 h h_div
 
-  have h_23 : 23 ≡ 3 (mod 4)
-  · unfold ModEq
+  have h_23 : 23 ≡ 3 (mod 4) := by
+    unfold ModEq
     use 5
     ring
 

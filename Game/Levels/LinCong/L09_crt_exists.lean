@@ -29,11 +29,10 @@ Statement crt_exists (a b m n : ℤ) (h_coprime : IsGCD(m, n) 1) : ∃ x, (x ≡
   constructor
   · unfold ModEq
 
-    Hint (hidden := true) "To prove this divisibility, you need to factor out `{m}`. Notice that `({a} * {n} * {v} + {b} * {m} * {u}) - {a}` can be algebraically rearranged into `{m} * ({b} * {u} - {a} * {u}) + {a} * ({m} * {u} + {n} * {v} - 1)`. If you introduce this equality, you can use `{huv}` to replace `{m} * {u} + {n} * {v}` with `1`, effectively cancelling out the second part."
+    Hint (hidden := true) "To prove this divisibility, you need to factor out `{m}`. Notice that `({a} * {n} * {v} + {b} * {m} * {u}) - {a}` can be algebraically rearranged into `{m} * ({b} * {u} - {a} * {u}) + {a} * ({m} * {u} + {n} * {v} - 1)`. If you introduce this equality with `have h_eq : ... := by ring`, you can use `{huv}` to replace `{m} * {u} + {n} * {v}` with `1`, effectively cancelling out the second part."
     use b * u - a * u
 
-    have h_eq : (a * n * v + b * m * u) - a = m * (b * u - a * u) + a * (m * u + n * v - 1)
-    · ring
+    have h_eq : (a * n * v + b * m * u) - a = m * (b * u - a * u) + a * (m * u + n * v - 1) := by ring
 
     rw [h_eq, huv]
     ring
@@ -43,8 +42,7 @@ Statement crt_exists (a b m n : ℤ) (h_coprime : IsGCD(m, n) 1) : ∃ x, (x ≡
     Hint (hidden := true) "Same trick, mirrored for `{n}`."
     use a * v - b * v
 
-    have h_eq : (a * n * v + b * m * u) - b = n * (a * v - b * v) + b * (m * u + n * v - 1)
-    · ring
+    have h_eq : (a * n * v + b * m * u) - b = n * (a * v - b * v) + b * (m * u + n * v - 1) := by ring
 
     rw [h_eq, huv]
 

@@ -80,13 +80,28 @@ TacticDoc unfold
 /--
 The `have` tactic allows you to prove intermediate steps. Once proven, a new hypothesis `h` is added to your context for the rest of the proof.
 
-You are not limited to basic equalities (`X = Y`). You can use `have` for any proposition, such as modular equivalences (`a ≡ b (mod m)`), divisibility (`x ∣ y`), or predicates like `IsGCD(a, b) 1`.
+You are not limited to basic equalities (`X = Y`). You can use `have` for any proposition, such as modular equivalences (`a ≡ b (mod m)`), divisibility (`x ∣ y`), or predicates like `IsGCD a b d`.
 
+**Prove it in one line with `:=`**
+If a theorem or hypothesis already gives exactly what you need, write it right after `:=`:
+`have h_refl : c ≡ c (mod m) := mod_refl c m`
 
-**Important:** In this game, the assignment syntax (`:=`) is disabled. You must state the assumption and provide the proof on the following line.
+**Prove it with tactics using `:= by`**
+`have h_eq : b - a = -(a - b) := by ring`
 
-**Using a proof block:**
-You can state the assumption and provide the proof on the following lines. This sets your intermediate assumption as the current goal:
+Longer proofs go on the following lines, indented:
+```
+have h : (2 : ℤ) ∣ 10 := by
+  use 5
+  ring
+```
+
+**Let Lean infer the statement**
+When you build a fact from a theorem, you may leave the type out:
+`have h := mod_refl c m`
+
+**State first, prove afterwards**
+You can also write the statement without `:=`. It then becomes a new goal, and you prove it with your next steps:
 `have h : a ≡ b (mod m)`
 `<proof steps>`
 -/

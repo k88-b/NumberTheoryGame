@@ -22,8 +22,7 @@ Statement mod_scale (a b c m : ℤ) (h : a ≡ b (mod m)) : (a * c) ≡ (b * c) 
   obtain ⟨k, hk⟩ := h
   use k
 
-  have h_eq : a * c - b * c = (a - b) * c
-  · ring
+  have h_eq : a * c - b * c = (a - b) * c := by ring
 
   rw [h_eq, hk]
   ring

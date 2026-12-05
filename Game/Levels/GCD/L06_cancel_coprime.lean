@@ -16,7 +16,7 @@ If $a \\cdot c \\equiv b \\cdot c \\pmod m$, and $c$ is coprime to $m$ (`IsGCD(c
 
 **The key idea:** since $c$ and $m$ are coprime, we have $c \\cdot x + m \\cdot y = 1$ for some $x, y$ (that's exactly what you proved in Level 3!). Multiplying our congruence's underlying equation by $x$ makes the extra factor $c$ effectively disappear, leaving exactly what we want.
 
-This proof is long, but every single step is either a `have` (a pure algebra identity, closed by `ring`) or an `rw` that plugs in a hypothesis. Take it one line at a time.
+This proof is long, but every single step is either a `have ... := by ring` (a pure algebra identity) or an `rw` that plugs in a hypothesis. Take it one line at a time.
 "
 
 
@@ -31,11 +31,9 @@ Statement mod_cancel_coprime (a b c m : ℤ) (h1 : (a * c) ≡ (b * c) (mod m)) 
 
   use k * x + (a - b) * y
 
-  have h_eq1 : m * (k * x + (a - b) * y) = (m * k) * x + (a - b) * (m * y)
-  · ring
+  have h_eq1 : m * (k * x + (a - b) * y) = (m * k) * x + (a - b) * (m * y) := by ring
 
-  have h_eq2 : (a * c - b * c) * x + (a - b) * (m * y) = (a - b) * (c * x + m * y)
-  · ring
+  have h_eq2 : (a * c - b * c) * x + (a - b) * (m * y) = (a - b) * (c * x + m * y) := by ring
 
   rw [h_eq1, ← hk, h_eq2, hxy]
 

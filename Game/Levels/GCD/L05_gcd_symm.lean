@@ -25,8 +25,7 @@ Statement gcd_symm (a b d : ℤ) (h : IsGCD(a, b) d) : IsGCD(b, a) d := by
     · exact hda
   use y, x
 
-  have h_eq : b * y + a * x = a * x + b * y
-  · ring
+  have h_eq : b * y + a * x = a * x + b * y := by ring
 
   rw [h_eq, hxy]
 

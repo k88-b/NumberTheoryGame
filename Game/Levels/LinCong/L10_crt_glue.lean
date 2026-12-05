@@ -23,7 +23,7 @@ Formally: $x \\equiv a \\pmod m$ and $x \\equiv a \\pmod n$ means $m \\mid (x - 
 3. **Apply Euclid's Lemma:** Use the lemma to conclude that $m$ must entirely divide $k_2$.
 4. **Finish the algebra:** Substitute this new divisibility witness back into your original equation.
 
-Take it one `have` at a time — you already have every tool you need.
+Take it one `have` at a time — each can be written as `have h : ... := ...` or `have h : ... := by ...`. You already have every tool you need.
 "
 
 
@@ -33,22 +33,19 @@ Statement crt_glue (x a m n : ℤ) (hm : x ≡ a (mod m)) (hn : x ≡ a (mod n))
   obtain ⟨k1, hk1⟩ := hm
   obtain ⟨k2, hk2⟩ := hn
 
-  Hint "Following the strategy, start by creating an equation that sets your two expressions for `x - a` equal to each other: `have h_eq : {m} * {k1} = {n} * {k2}`"
-  have h_eq : m * k1 = n * k2
-  · rw [← hk1, hk2]
+  Hint "Following the strategy, start by creating an equation that sets your two expressions for `x - a` equal to each other: `have h_eq : {m} * {k1} = {n} * {k2} := by`"
+  have h_eq : m * k1 = n * k2 := by rw [← hk1, hk2]
 
   Hint "Now prove that `{m}` divides `{k2} * {n}`."
-  have h_div : m ∣ (k2 * n)
-  · use k1
+  have h_div : m ∣ (k2 * n) := by
+    use k1
 
-    have h_eq2 : k2 * n = n * k2
-    · ring
+    have h_eq2 : k2 * n = n * k2 := by ring
 
     rw [h_eq2, ← h_eq]
 
-  Hint "Before applying Euclid's Lemma, apply `gcd_symm` to `{h_coprime}` so it matches the expected order for `{n}` and `{m}`."
-  have h_coprime_symm : IsGCD n m 1
-  · exact gcd_symm m n 1 h_coprime
+  Hint "Before applying Euclid's Lemma, apply `gcd_symm` to `{h_coprime}` so it matches the expected order for `{n}` and `{m}`: `have h_coprime_symm : IsGCD {n} {m} 1 := ...`"
+  have h_coprime_symm : IsGCD n m 1 := gcd_symm m n 1 h_coprime
 
   Hint (hidden := true) "Now apply `euclids_lemma` to extract a new witness showing that `{m} ∣ {k2}`."
   obtain ⟨k3, hk3⟩ := euclids_lemma k2 n m h_div h_coprime_symm

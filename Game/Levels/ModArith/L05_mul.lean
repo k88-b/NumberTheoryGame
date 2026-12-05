@@ -18,24 +18,20 @@ When passing compound expressions like $a \\cdot c$ as arguments to a theorem, r
 `exact mod_trans (a * c) (b * c) (b * d) m step1 step2_symm`
 
 **Watch out for the order of multiplication!**
-Applying `mod_mul_const` to $c \\equiv d$ with multiplier $b$ gives $c \\cdot b \\equiv d \\cdot b$. You will need to manually flip the order to $b \\cdot c \\equiv b \\cdot d$ using a `have` block and `rw` before chaining everything together with `mod_trans`.
+Applying `mod_mul_const` to $c \\equiv d$ with multiplier $b$ gives $c \\cdot b \\equiv d \\cdot b$. You will need to manually flip the order to $b \\cdot c \\equiv b \\cdot d$ using `have ... := by` and `rw` before chaining everything together with `mod_trans`.
 "
 
 /-- If two pairs of numbers are congruent, their products are congruent. -/
 Statement mod_mul (a b c d m : ℤ) (h1 : a ≡ b (mod m)) (h2 : c ≡ d (mod m)) : (a * c) ≡ (b * d) (mod m) := by
-  have step1 : (a * c) ≡ (b * c) (mod m)
-  · exact mod_mul_const a b c m h1
+  have step1 : (a * c) ≡ (b * c) (mod m) := mod_mul_const a b c m h1
 
-  have step2 : (c * b) ≡ (d * b) (mod m)
-  · exact mod_mul_const c d b m h2
+  have step2 : (c * b) ≡ (d * b) (mod m) := mod_mul_const c d b m h2
 
   Hint (hidden := true) "You know that `{c} * {b} ≡ {d} * {b}`. Because multiplication is commutative, this is equivalent to `{b} * {c} ≡ {b} * {d}`. Try proving this flipped version first, so you can smoothly chain everything together with transitivity."
-  have step2_symm : (b * c) ≡ (b * d) (mod m)
-  · have hrw1 : b * c = c * b
-    · ring
+  have step2_symm : (b * c) ≡ (b * d) (mod m) := by
+    have hrw1 : b * c = c * b := by ring
 
-    have hrw2 : b * d = d * b
-    · ring
+    have hrw2 : b * d = d * b := by ring
 
     rw [hrw1, hrw2]
     exact step2

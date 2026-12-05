@@ -29,8 +29,7 @@ Statement mod_add (a b c d m : ℤ) (h1 : a ≡ b (mod m)) (h2 : c ≡ d (mod m)
   obtain ⟨k2, hk2⟩ := h2
   use k1 + k2
 
-  have h_eq : (a + c) - (b + d) = (a - b) + (c - d)
-  · ring
+  have h_eq : (a + c) - (b + d) = (a - b) + (c - d) := by ring
 
   rw [h_eq, hk1, hk2]
   ring

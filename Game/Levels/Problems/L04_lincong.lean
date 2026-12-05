@@ -13,12 +13,12 @@ In the Linear Congruences world, you proved `lin_cong_suff`, which states that $
 Here $a = 5$, $b = 3$, and $m = 7$. Since 5 and 7 are coprime, their GCD is 1, and 1 certainly divides 3!
 
 **Strategy:**
-Build the GCD proof for `IsGCD(5, 7) 1`, and the divisibility proof for `1 ∣ 3`. Then hand them to `lin_cong_suff`.
+Build the GCD proof with `have h_gcd : IsGCD 5 7 1 := by`, and the divisibility proof with `have h_div : (1 : ℤ) ∣ 3 := by`. Then hand them to `lin_cong_suff`.
 "
 
 Statement : ∃ x : ℤ, (5 * x) ≡ 3 (mod 7) := by
-  have h_gcd : IsGCD 5 7 1
-  · unfold IsGCD
+  have h_gcd : IsGCD 5 7 1 := by
+    unfold IsGCD
     constructor
     · constructor
       · exact one_dvd_int 5
@@ -26,8 +26,8 @@ Statement : ∃ x : ℤ, (5 * x) ≡ 3 (mod 7) := by
     · use 3, -2
       ring
 
-  have h_div : (1: ℤ) ∣ 3
-  · use 3
+  have h_div : (1: ℤ) ∣ 3 := by
+    use 3
     ring
 
   Hint "Apply your theorem! Look at the arguments for `lin_cong_suff` in your theorems tab."

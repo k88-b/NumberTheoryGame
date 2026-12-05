@@ -22,11 +22,9 @@ Statement lin_cong_nec (a b x m d : ℤ) (hd : IsGCD(a, m) d) (hx : (a * x) ≡ 
   unfold ModEq at hx
   obtain ⟨k, hk⟩ := hx
 
-  have h1 : d ∣ (a * x)
-  · exact dvd_mul_of_dvd_left_int a x d hda
+  have h1 : d ∣ (a * x) := dvd_mul_of_dvd_left_int a x d hda
 
-  have h2 : d ∣ (m * k)
-  · exact dvd_mul_of_dvd_left_int m k d hdm
+  have h2 : d ∣ (m * k) := dvd_mul_of_dvd_left_int m k d hdm
 
   obtain ⟨k1, hk1⟩ := h1
   obtain ⟨k2, hk2⟩ := h2
@@ -34,8 +32,8 @@ Statement lin_cong_nec (a b x m d : ℤ) (hd : IsGCD(a, m) d) (hx : (a * x) ≡ 
   Hint "You now know `{a} * {x} = {d} * {k1}` and `{m} * {k} = {d} * {k2}`. Since `{b} = {a} * {x} - {m} * {k}`, try `use {k1} - {k2}`."
   use k1 - k2
 
-  have h_eq : b = a * x - m * k
-  · rw [← hk]
+  have h_eq : b = a * x - m * k := by
+    rw [← hk]
     ring
 
   rw [h_eq, hk1, hk2]

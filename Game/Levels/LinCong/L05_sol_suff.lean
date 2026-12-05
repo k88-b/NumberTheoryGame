@@ -31,9 +31,8 @@ Statement lin_cong_suff (a b m d : ℤ) (hd : IsGCD(a, m) d) (hb : d ∣ b) : �
   use -v * k
   rw [hk]
 
-  Hint (hidden := true) "Build the shift identity: `have h_eq : {a} * ({u} * {k}) - {d} * {k} = {m} * (-{v} * {k}) + {k} * ({a} * {u} + {m} * {v} - {d})`. The last term vanishes once you plug in `{huv}`."
-  have h_eq : a * (u * k) - d * k = m * (-v * k) + k * (a * u + m * v - d)
-  · ring
+  Hint (hidden := true) "Build the shift identity: `have h_eq : {a} * ({u} * {k}) - {d} * {k} = {m} * (-{v} * {k}) + {k} * ({a} * {u} + {m} * {v} - {d}) := by ring`. The last term vanishes once you plug in `{huv}`."
+  have h_eq : a * (u * k) - d * k = m * (-v * k) + k * (a * u + m * v - d) := by ring
 
   rw [h_eq, huv]
   ring
