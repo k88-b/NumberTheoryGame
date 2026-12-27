@@ -9,6 +9,7 @@ import Game.Doc.Theorems.LinCong
 import Game.Levels.Divisibility
 import Game.Levels.Divisors
 import Game.Levels.Congruence
+import Game.Levels.ModArith
 import Game.Levels.GCD
 
 
