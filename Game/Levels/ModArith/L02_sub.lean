@@ -16,14 +16,9 @@ This rule is what lets us move terms from one side of a congruence to the other,
 /-- Subtracting congruences modulo m. -/
 Statement mod_sub (a b c d m : ℤ) (h1 : a ≡ b (mod m)) (h2 : c ≡ d (mod m)) : (a - c) ≡ (b - d) (mod m) := by
   unfold ModEq at *
-  obtain ⟨k1, hk1⟩ := h1
-  obtain ⟨k2, hk2⟩ := h2
-  use k1 - k2
-
-  have h_eq : (a - c) - (b - d) = (a - b) - (c - d) := by ring
-
-  rw [h_eq, hk1, hk2]
-  ring
+  have h_eq : (a - c) - (b - d) = (a - b) * 1 + (c - d) * (-1) := by ring
+  rw [h_eq]
+  exact dvd_lin_comb_int m (a - b) (c - d) 1 (-1) h1 h2
 
 Conclusion "
 Nicely done! Subtraction is just addition in disguise, and modular arithmetic handles it effortlessly.

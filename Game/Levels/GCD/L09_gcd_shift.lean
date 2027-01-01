@@ -42,14 +42,9 @@ Statement gcd_shift_invariant (a k m d1 d2 : ℤ) (hd1 : 0 ≤ d1) (hd2 : 0 ≤ 
   Hint "First step: show that `{d1}` divides `{a}`. Think of `{a}` as `({a} + {m} * {k}) - {m} * {k}`."
 
   have hd1_a : d1 ∣ a := by
-    obtain ⟨x, hx⟩ := hd1_amk
-    obtain ⟨y, hy⟩ := hd1_m
-    use x - y * k
-
-    have h_eq1 : a = (a + m * k) - m * k := by ring
-
-    rw [h_eq1, hx, hy]
-    ring
+    have h_eq1 : a = (a + m * k) * 1 + m * (-k) := by ring
+    rw [h_eq1]
+    exact dvd_lin_comb_int d1 (a + m * k) m 1 (-k) hd1_amk hd1_m
 
   Hint "Now that you know `{d1} ∣ {a}` and `{d1} ∣ {m}`, use the theorem `gcd_is_greatest` (from Level 2) on `{h2}` to show that `{d1} ∣ {d2}`: `have hd1_d2 : {d1} ∣ {d2} := ...`."
 
@@ -58,11 +53,9 @@ Statement gcd_shift_invariant (a k m d1 d2 : ℤ) (hd1 : 0 ≤ d1) (hd2 : 0 ≤ 
   Hint "Symmetrically, show `{d2} ∣ {a} + {m} * {k}` using the fact that `{d2} ∣ {a}` and `{d2} ∣ {m}`."
 
   have hd2_amk : d2 ∣ a + m * k := by
-    obtain ⟨x, hx⟩ := hd2_a
-    obtain ⟨y, hy⟩ := hd2_m
-    use x + y * k
-    rw [hx, hy]
-    ring
+    have h_eq2 : a + m * k = a * 1 + m * k := by ring
+    rw [h_eq2]
+    exact dvd_lin_comb_int d2 a m 1 k hd2_a hd2_m
 
   Hint "Almost there! Apply `gcd_is_greatest` on `{h1}` to show `{d2} ∣ {d1}`."
   have hd2_d1 : d2 ∣ d1 := gcd_is_greatest (a + m * k) m d2 d1 h1 hd2_amk hd2_m

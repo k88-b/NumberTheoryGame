@@ -25,14 +25,9 @@ $$a + c \\equiv b + d \\pmod m$$
 /-- If two pairs of numbers are congruent, their sums are congruent. -/
 Statement mod_add (a b c d m : ℤ) (h1 : a ≡ b (mod m)) (h2 : c ≡ d (mod m)) : (a + c) ≡ (b + d) (mod m) := by
   unfold ModEq at *
-  obtain ⟨k1, hk1⟩ := h1
-  obtain ⟨k2, hk2⟩ := h2
-  use k1 + k2
-
   have h_eq : (a + c) - (b + d) = (a - b) + (c - d) := by ring
-
-  rw [h_eq, hk1, hk2]
-  ring
+  rw [h_eq]
+  exact dvd_add_int m (a - b) (c - d) h1 h2
 
 Conclusion "
 Excellent! You just proved your first arithmetic rule for congruences.
