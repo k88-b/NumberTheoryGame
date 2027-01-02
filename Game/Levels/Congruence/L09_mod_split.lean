@@ -7,6 +7,7 @@ Level 9
 Title "Splitting the Modulus (Boss)"
 
 NewTactic constructor
+NewTheorem mul_comm
 
 Introduction "
 Welcome to the final boss of World 3!

@@ -21,11 +21,7 @@ Statement lin_cong_sol_equiv (a b m d a1 m1 x1 x2 : ℤ) (hd_not_zero : d ≠ 0)
     exact mod_trans (a * x1) b (a * x2) m h1 h2_symm
 
   have h_eq : (x1 * a) ≡ (x2 * a) (mod m) := by
-    have hrw1 : x1 * a = a * x1 := by ring
-
-    have hrw2 : x2 * a = a * x2 := by ring
-
-    rw [hrw1, hrw2]
+    rw [mul_comm x1 a, mul_comm x2 a]
     exact h_trans
 
   exact mod_cancel_general x1 x2 a m d a1 m1 hd_not_zero h_eq hd ha hm

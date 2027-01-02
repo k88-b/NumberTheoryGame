@@ -24,12 +24,7 @@ Statement (x y : ℤ) (h : (14 * x) ≡ (14 * y) (mod 9)) : x ≡ y (mod 9) := b
   Hint "The theorem `mod_cancel_coprime` expects the common factor on the *right* side of the multiplication. Create a new hypothesis to swap the order: `have h_swap : ({x} * 14) ≡ ({y} * 14) (mod 9) := by`"
 
   have h_swap : (x * 14) ≡ (y * 14) (mod 9) := by
-    have hrw1 : x * 14 = 14 * x := by ring
-
-    have hrw2 : y * 14 = 14 * y := by ring
-
-    rw [hrw1, hrw2]
-
+    rw [mul_comm x 14, mul_comm y 14]
     exact h
 
   Hint "Now you can finish the proof using `mod_cancel_coprime` with your swapped hypothesis `{h_swap}` and `{h_gcd}`!"

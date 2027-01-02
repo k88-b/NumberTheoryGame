@@ -31,11 +31,7 @@ Statement inv_unique_int (a x y m : ℤ) (hx : (a * x) ≡ 1 (mod m)) (hy : (a *
     exact mod_trans (a * x) 1 (a * y) m hx hy_symm
 
   have h_eq : (x * a) ≡ (y * a) (mod m) := by
-    have hrw1 : x * a = a * x := by ring
-
-    have hrw2 : y * a = a * y := by ring
-
-    rw [hrw1, hrw2]
+    rw [mul_comm x a, mul_comm y a]
     exact h_trans
 
   exact mod_cancel_coprime x y a m h_eq h_coprime

@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: Game v4.36.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05\n"
+"POT-Creation-Date: 2027-01-02\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
 "Language: en\n"
@@ -1320,10 +1320,19 @@ msgid "§0 is a theorem from Mathlib that states §1.\n"
 "Use §2 when dealing with powers in induction."
 msgstr ""
 
+#. §0: `mul_comm`
+#. §1: $a \\cdot b = b \\cdot a$
+#. §2: `rw [mul_comm]`
+#. §3: `rw [mul_comm x a]`
+#: Game/Doc/Theorems/Congruence.lean:112
+msgid "§0 is a theorem from Mathlib that states §1.\n"
+"Use §2 to swap the first product, or pass arguments like §3 to swap a specific one."
+msgstr ""
+
 #. §0: $a \\equiv b \\pmod m$
 #. §1: $a^n \\equiv b^n \\pmod m$
 #. §2: $n$
-#: Game/Doc/Theorems/Congruence.lean:113
+#: Game/Doc/Theorems/Congruence.lean:118
 msgid "**Powers of Congruences**\n"
 "\n"
 "If §0, then §1 for any natural number §2."
@@ -1331,7 +1340,7 @@ msgstr ""
 
 #. §0: $a \\equiv b \\pmod m$
 #. §1: $a \\cdot c \\equiv b \\cdot c \\pmod{m \\cdot c}$
-#: Game/Doc/Theorems/Congruence.lean:121
+#: Game/Doc/Theorems/Congruence.lean:126
 msgid "**Scaling the Modulus**\n"
 "\n"
 "If §0, then §1."
@@ -1340,7 +1349,7 @@ msgstr ""
 #. §0: $a \\equiv b \\pmod m$
 #. §1: $d \\mid m$
 #. §2: $a \\equiv b \\pmod d$
-#: Game/Doc/Theorems/Congruence.lean:129
+#: Game/Doc/Theorems/Congruence.lean:134
 msgid "**Shrinking the Modulus**\n"
 "\n"
 "If §0 and §1, then §2."
@@ -1354,7 +1363,7 @@ msgstr ""
 #. §5: $3 \\cdot 5$
 #. §6: $3$
 #. §7: $5$
-#: Game/Doc/Theorems/Congruence.lean:137
+#: Game/Doc/Theorems/Congruence.lean:142
 msgid "**Splitting the Modulus**\n"
 "\n"
 "If §0, then §1 and §2.\n"
@@ -1370,7 +1379,7 @@ msgstr ""
 #. §2: $P$
 #. §3: $m$
 #. §4: $m$
-#: Game/Doc/Theorems/Congruence.lean:150
+#: Game/Doc/Theorems/Congruence.lean:155
 msgid "**Polynomial Congruences**\n"
 "\n"
 "If §0, then §1 for any integer polynomial §2.\n"
@@ -1677,7 +1686,7 @@ msgstr ""
 #. §4: `constructor`
 #. §5: `P`
 #. §6: `Q`
-#: Game/Levels/Congruence/L09_mod_split.lean:11
+#: Game/Levels/Congruence/L09_mod_split.lean:12
 msgid "Welcome to the final boss of World 3!\n"
 "\n"
 "If §0, then the congruence holds modulo each factor individually:\n"
@@ -1688,13 +1697,13 @@ msgid "Welcome to the final boss of World 3!\n"
 "How you prove each half — whether by unfolding definitions directly or by reusing theorems you've already built — is entirely up to you!"
 msgstr ""
 
-#: Game/Levels/Congruence/L09_mod_split.lean:23
+#: Game/Levels/Congruence/L09_mod_split.lean:24
 msgid "Splitting the modulus into a product."
 msgstr ""
 
 #. §0: `exact`
 #. §1: `constructor`
-#: Game/Levels/Congruence/L09_mod_split.lean:37
+#: Game/Levels/Congruence/L09_mod_split.lean:38
 msgid "🎉 AMAZING! 🎉\n"
 "\n"
 "You have conquered World 3! You now know how to work with congruences, reuse theorems with §0, split conjunctions with §1, and break apart a product modulus.\n"
@@ -1738,7 +1747,7 @@ msgstr ""
 msgid "If two pairs of numbers are congruent, their sums are congruent."
 msgstr ""
 
-#: Game/Levels/ModArith/L01_add.lean:37
+#: Game/Levels/ModArith/L01_add.lean:32
 msgid "Excellent! You just proved your first arithmetic rule for congruences."
 msgstr ""
 
@@ -1760,7 +1769,7 @@ msgstr ""
 msgid "Subtracting congruences modulo m."
 msgstr ""
 
-#: Game/Levels/ModArith/L02_sub.lean:28
+#: Game/Levels/ModArith/L02_sub.lean:23
 msgid "Nicely done! Subtraction is just addition in disguise, and modular arithmetic handles it effortlessly."
 msgstr ""
 
@@ -1880,7 +1889,7 @@ msgstr ""
 msgid "You know that §0. Because multiplication is commutative, this is equivalent to §1. Try proving this flipped version first, so you can smoothly chain everything together with transitivity."
 msgstr ""
 
-#: Game/Levels/ModArith/L05_mul.lean:41
+#: Game/Levels/ModArith/L05_mul.lean:37
 msgid "Masterful! You just constructed a multi-step proof entirely by gluing together previous theorems. This is how real mathematics is built!"
 msgstr ""
 
@@ -1960,7 +1969,7 @@ msgstr ""
 #. §1: `polynomial_cong`
 #. §2: `mod_shrink`
 #. §3: `mod_add_multiple`
-#: Game/Levels/ModArith/L07_poly.lean:47
+#: Game/Levels/ModArith/L07_poly.lean:43
 msgid "🎉 AMAZING! 🎉\n"
 "\n"
 "You have conquered Modular Arithmetic! You've built a complete algebraic toolkit for congruences and proved §0.\n"
@@ -2416,7 +2425,7 @@ msgid "**Shift Invariance of the GCD**\n"
 "This is the *engine* of the Euclidean Algorithm for computing GCDs: §5 for any integer §6. In particular, replacing §7 by its remainder after dividing by §8 never changes the GCD with §9 — which is exactly what lets the Euclidean Algorithm shrink its numbers step by step until it reaches the answer."
 msgstr ""
 
-#: Game/Levels/GCD/L01_gcd_def.lean:15
+#: Game/Levels/GCD/L01_gcd_def.lean:16
 msgid "Meeting the GCD"
 msgstr ""
 
@@ -2444,7 +2453,7 @@ msgstr ""
 #. §21: $y = 1$
 #. §22: `ring`
 #. §23: $2 \\cdot (-1) + 3 \\cdot 1 = 1$
-#: Game/Levels/GCD/L01_gcd_def.lean:19
+#: Game/Levels/GCD/L01_gcd_def.lean:20
 msgid "Time to meet the star of this world: the **Greatest Common Divisor**.\n"
 "\n"
 "Instead of defining §0 as \"the largest number that divides both\", we use an equivalent but far more Lean-friendly definition, based on **Bézout's identity**. Check the **Definitions** tab for the full explanation!\n"
@@ -2458,19 +2467,19 @@ msgid "Time to meet the star of this world: the **Greatest Common Divisor**.\n"
 "For the two divisibility goals, §16 the right witness and close with §17 (remember: §18 happily proves concrete numeric equalities too, not just general algebraic ones!). For the Bézout goal, §19 to supply §20 and §21 at once, then §22 again to check §23."
 msgstr ""
 
-#: Game/Levels/GCD/L01_gcd_def.lean:33
+#: Game/Levels/GCD/L01_gcd_def.lean:34
 msgid "A first, concrete example: IsGCD(2, 3) 1."
 msgstr ""
 
 #. §0: `∧`
 #. §1: `constructor`
-#: Game/Levels/GCD/L01_gcd_def.lean:36
+#: Game/Levels/GCD/L01_gcd_def.lean:37
 msgid "Your goal is an §0 (AND). Use the §1 tactic to split it into two separate goals."
 msgstr ""
 
 #. §0: `∧`
 #. §1: `constructor`
-#: Game/Levels/GCD/L01_gcd_def.lean:38
+#: Game/Levels/GCD/L01_gcd_def.lean:39
 msgid "The first goal is *also* an §0. Use §1 again!"
 msgstr ""
 
@@ -2478,12 +2487,12 @@ msgstr ""
 #. §1: `x = -1`
 #. §2: `y = 1`
 #. §3: `use -1, 1`
-#: Game/Levels/GCD/L01_gcd_def.lean:44
+#: Game/Levels/GCD/L01_gcd_def.lean:45
 msgid "To show §0, try §1 and §2. Type §3. (use can take multiple witnesses separated by commas)"
 msgstr ""
 
 #. §0: `constructor`
-#: Game/Levels/GCD/L01_gcd_def.lean:49
+#: Game/Levels/GCD/L01_gcd_def.lean:50
 msgid "Well done! You built a proof of a conjunction-inside-a-conjunction by nesting §0. Next, let's see why this definition really deserves the name \"greatest\" common divisor."
 msgstr ""
 
@@ -2901,32 +2910,32 @@ msgstr ""
 #. §3: `«{h2}»`
 #. §4: `«{d1}» ∣ «{d2}»`
 #. §5: `have hd1_d2 : «{d1}» ∣ «{d2}» := ...`
-#: Game/Levels/GCD/L09_gcd_shift.lean:54
+#: Game/Levels/GCD/L09_gcd_shift.lean:49
 msgid "Now that you know §0 and §1, use the theorem §2 (from Level 2) on §3 to show that §4: §5."
 msgstr ""
 
 #. §0: `«{d2}» ∣ «{a}» + «{m}» * «{k}»`
 #. §1: `«{d2}» ∣ «{a}»`
 #. §2: `«{d2}» ∣ «{m}»`
-#: Game/Levels/GCD/L09_gcd_shift.lean:58
+#: Game/Levels/GCD/L09_gcd_shift.lean:53
 msgid "Symmetrically, show §0 using the fact that §1 and §2."
 msgstr ""
 
 #. §0: `gcd_is_greatest`
 #. §1: `«{h1}»`
 #. §2: `«{d2}» ∣ «{d1}»`
-#: Game/Levels/GCD/L09_gcd_shift.lean:67
+#: Game/Levels/GCD/L09_gcd_shift.lean:60
 msgid "Almost there! Apply §0 on §1 to show §2."
 msgstr ""
 
 #. §0: `«{d1}» ∣ «{d2}»`
 #. §1: `«{d2}» ∣ «{d1}»`
 #. §2: `dvd_antisymm_int`
-#: Game/Levels/GCD/L09_gcd_shift.lean:70
+#: Game/Levels/GCD/L09_gcd_shift.lean:63
 msgid "You have §0 and §1. Finish the boss by applying §2!"
 msgstr ""
 
-#: Game/Levels/GCD/L09_gcd_shift.lean:75
+#: Game/Levels/GCD/L09_gcd_shift.lean:68
 msgid "🎉 MAGNIFICENT! 🎉\n"
 "\n"
 "You have conquered the GCD world! You built a working theory of the greatest common divisor from a single Bézout-style definition, proved it truly deserves the name \"greatest\", derived the coprime and general cancellation laws, and finished by proving the very fact that powers the Euclidean Algorithm.\n"
@@ -3100,7 +3109,7 @@ msgid "**Glued Modulus**\n"
 "**Example:** §12 is a multiple of both §13 and §14 (coprime!), and indeed §15 is a multiple of §16."
 msgstr ""
 
-#: Game/Levels/LinCong/L01_inv_exists.lean:17
+#: Game/Levels/LinCong/L01_inv_exists.lean:18
 msgid "Existence of the Inverse"
 msgstr ""
 
@@ -3114,7 +3123,7 @@ msgstr ""
 #. §7: $a \\cdot x + m \\cdot y = 1$
 #. §8: $x$
 #. §9: `unfold IsGCD`
-#: Game/Levels/LinCong/L01_inv_exists.lean:19
+#: Game/Levels/LinCong/L01_inv_exists.lean:20
 msgid "First, let's explore **modular inverses**. If §0 and §1 are coprime (§2), does there exist an §3 such that §4?\n"
 "\n"
 "Yes! And Bézout's identity gives us exactly the proof. Since §5 and §6 are coprime, we know §7. The §8 from this identity is exactly the inverse we are looking for.\n"
@@ -3126,18 +3135,18 @@ msgstr ""
 #. §1: `«{hxy}»`
 #. §2: `«{a}» * «{x}» - 1 = -«{m}» * «{y}»`
 #. §3: `use -«{y}»`
-#: Game/Levels/LinCong/L01_inv_exists.lean:33
+#: Game/Levels/LinCong/L01_inv_exists.lean:34
 msgid "Your goal is §0. From §1 you know §2, so try §3."
 msgstr ""
 
 #. §0: `«{a}» * «{x}» - 1`
 #. §1: `«{hxy}»`
 #. §2: `have h_eq : «{a}» * «{x}» - 1 = («{a}» * «{x}» + «{m}» * «{y}») - 1 - «{m}» * «{y}» := by ring`
-#: Game/Levels/LinCong/L01_inv_exists.lean:35
+#: Game/Levels/LinCong/L01_inv_exists.lean:36
 msgid "Rewrite §0 using §1 with §2."
 msgstr ""
 
-#: Game/Levels/LinCong/L01_inv_exists.lean:43
+#: Game/Levels/LinCong/L01_inv_exists.lean:44
 msgid "Perfect! You have proven that every number coprime to the modulus has a modular inverse."
 msgstr ""
 
@@ -3217,7 +3226,7 @@ msgstr ""
 msgid "Following step 1 of the strategy, create a proof that *some* inverse exists using §0 as the witness: §1."
 msgstr ""
 
-#: Game/Levels/LinCong/L03_inv_unique.lean:43
+#: Game/Levels/LinCong/L03_inv_unique.lean:39
 msgid "Exactly! Using the cancellation law on congruences works wonderfully here."
 msgstr ""
 
@@ -3318,7 +3327,7 @@ msgid "If §0 and §1 are both solutions to §2, how are they related?\n"
 msgstr ""
 
 #. §0: $m/d$
-#: Game/Levels/LinCong/L06_sol_equiv.lean:33
+#: Game/Levels/LinCong/L06_sol_equiv.lean:29
 msgid "Excellent! You have shown that any two solutions only differ by multiples of §0."
 msgstr ""
 
@@ -3494,19 +3503,19 @@ msgstr ""
 #. §2: `«{n}»`
 #. §3: `«{m}»`
 #. §4: `have h_coprime_symm : IsGCD «{n}» «{m}» 1 := ...`
-#: Game/Levels/LinCong/L10_crt_glue.lean:47
+#: Game/Levels/LinCong/L10_crt_glue.lean:44
 msgid "Before applying Euclid's Lemma, apply §0 to §1 so it matches the expected order for §2 and §3: §4"
 msgstr ""
 
 #. §0: `euclids_lemma`
 #. §1: `«{m}» ∣ «{k2}»`
-#: Game/Levels/LinCong/L10_crt_glue.lean:50
+#: Game/Levels/LinCong/L10_crt_glue.lean:47
 msgid "Now apply §0 to extract a new witness showing that §1."
 msgstr ""
 
 #. §0: `crt_exists`
 #. §1: `crt_glue`
-#: Game/Levels/LinCong/L10_crt_glue.lean:58
+#: Game/Levels/LinCong/L10_crt_glue.lean:55
 msgid "🎉 YOU DEFEATED THE CRT BOSS! 🎉\n"
 "\n"
 "Together, §0 and §1 give you the full Chinese Remainder Theorem: a system of coprime congruences always has a solution, and that solution is unique modulo the product.\n"
@@ -3580,18 +3589,18 @@ msgstr ""
 
 #. §0: `mod_cancel_coprime`
 #. §1: `have h_swap : («{x}» * 14) ≡ («{y}» * 14) (mod 9) := by`
-#: Game/Levels/Problems/L02_cancel.lean:28
+#: Game/Levels/Problems/L02_cancel.lean:24
 msgid "The theorem §0 expects the common factor on the *right* side of the multiplication. Create a new hypothesis to swap the order: §1"
 msgstr ""
 
 #. §0: `mod_cancel_coprime`
 #. §1: `«{h_swap}»`
 #. §2: `«{h_gcd}»`
-#: Game/Levels/Problems/L02_cancel.lean:39
+#: Game/Levels/Problems/L02_cancel.lean:30
 msgid "Now you can finish the proof using §0 with your swapped hypothesis §1 and §2!"
 msgstr ""
 
-#: Game/Levels/Problems/L02_cancel.lean:43
+#: Game/Levels/Problems/L02_cancel.lean:34
 msgid "Excellent! You proved a concrete GCD on the fly to unlock the power of your cancellation theorem."
 msgstr ""
 

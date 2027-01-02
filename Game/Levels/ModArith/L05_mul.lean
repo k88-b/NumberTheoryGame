@@ -29,11 +29,7 @@ Statement mod_mul (a b c d m : ℤ) (h1 : a ≡ b (mod m)) (h2 : c ≡ d (mod m)
 
   Hint (hidden := true) "You know that `{c} * {b} ≡ {d} * {b}`. Because multiplication is commutative, this is equivalent to `{b} * {c} ≡ {b} * {d}`. Try proving this flipped version first, so you can smoothly chain everything together with transitivity."
   have step2_symm : (b * c) ≡ (b * d) (mod m) := by
-    have hrw1 : b * c = c * b := by ring
-
-    have hrw2 : b * d = d * b := by ring
-
-    rw [hrw1, hrw2]
+    rw [mul_comm b c, mul_comm b d]
     exact step2
 
   exact mod_trans (a * c) (b * c) (b * d) m step1 step2_symm

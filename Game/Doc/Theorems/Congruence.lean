@@ -109,6 +109,11 @@ Use `rw [pow_succ]` when dealing with powers in induction.
 -/
 TheoremDoc pow_succ as "pow_succ" in "Algebra"
 
+/--
+`mul_comm` is a theorem from Mathlib that states $a \cdot b = b \cdot a$.
+Use `rw [mul_comm]` to swap the first product, or pass arguments like `rw [mul_comm x a]` to swap a specific one.
+-/
+TheoremDoc mul_comm as "mul_comm" in "Algebra"
 
 /--
 **Powers of Congruences**
@@ -156,3 +161,5 @@ If $a \equiv b \pmod m$, then $P(a) \equiv P(b) \pmod m$ for any integer polynom
 This is the reason modular arithmetic is genuinely useful and not just a curiosity: congruence mod $m$ is compatible with *every* polynomial operation, so you can reduce numbers mod $m$ at any point in a calculation without changing the final remainder. It's what makes "clock arithmetic" behave like real arithmetic.
 -/
 TheoremDoc polynomial_cong as "polynomial_cong" in "Congruence"
+
+

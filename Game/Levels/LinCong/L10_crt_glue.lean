@@ -39,10 +39,7 @@ Statement crt_glue (x a m n : ℤ) (hm : x ≡ a (mod m)) (hn : x ≡ a (mod n))
   Hint "Now prove that `{m}` divides `{k2} * {n}`."
   have h_div : m ∣ (k2 * n) := by
     use k1
-
-    have h_eq2 : k2 * n = n * k2 := by ring
-
-    rw [h_eq2, ← h_eq]
+    rw [mul_comm k2 n, ← h_eq]
 
   Hint "Before applying Euclid's Lemma, apply `gcd_symm` to `{h_coprime}` so it matches the expected order for `{n}` and `{m}`: `have h_coprime_symm : IsGCD {n} {m} 1 := ...`"
   have h_coprime_symm : IsGCD n m 1 := gcd_symm m n 1 h_coprime
